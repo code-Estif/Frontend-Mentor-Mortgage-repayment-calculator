@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="./assets/images/favicon-32x32.png"
+        />
+        <link rel="stylesheet" href="style.css" />
+        <title>Frontend Mentor | Mortgage repayment calculator</title>
+    </head>
+    <body>
+        <main>
+            <div class="content-container">
+                <form id="mrtg-form">
+                    <div class="mrtg-form-header">
+                        <h1>Mortgage Calculator</h1>
+                        <button
+                            class="btn-clear-form"
+                            onclick="clearInputs()"
+                            type="button"
+                        >
+                            Clear All
+                        </button>
+                    </div>
+
+                    <div class="mrtg-form-inputs">
+                        <div class="input-container">
+                            <label for="mrtg-amt">Mortgage Amount</label>
+                            <div class="mrtg-amt-container">
+                                <input
+                                    id="mrtg-amt"
+                                    type="text"
+                                    inputmode="numeric"
+                                />
+                                <i
+                                    id="dollar-hint"
+                                    class="input-hint dollar-hint"
+                                    >$</i
+                                >
+                            </div>
+                            <p id="mrtg-amt-error"></p>
+                        </div>
+
+                        <div class="side-by-side-input-container">
+                            <div class="input-container">
+                                <label for="mrtg-term">Mortgage Term</label>
+                                <div class="mrtg-term-container">
+                                    <input
+                                        id="mrtg-term"
+                                        type="text"
+                                        inputmode="numeric"
+                                    />
+                                    <i
+                                        id="years-hint"
+                                        class="input-hint years-hint"
+                                        >years</i
+                                    >
+                                </div>
+                                <p id="mrtg-term-error"></p>
+                            </div>
+
+                            <div class="input-container">
+                                <label for="mrtg-rate">Interest Rate</label>
+                                <div class="mrtg-rate-container">
+                                    <input
+                                        id="mrtg-rate"
+                                        type="text"
+                                        inputmode="numeric"
+                                    />
+                                    <i
+                                        id="percent-hint"
+                                        class="input-hint percent-hint"
+                                        >%</i
+                                    >
+                                </div>
+                                <p id="mrtg-rate-error"></p>
+                            </div>
+                        </div>
+
+                        <fieldset id="mrtg-type">
+                            <div class="input-container">
+                                <p class="mrtg-type">Mortgage Type</p>
+                                <div
+                                    id="mrtg-type-repayment-btn"
+                                    class="radio-button"
+                                    onclick="selectMrtgType('repayment')"
+                                >
+                                    <input
+                                        type="radio"
+                                        id="mrtg-type-repayment"
+                                        value="repayment"
+                                    />
+                                    <label for="mrtg-type-repayment"
+                                        >Repayment</label
+                                    >
+                                </div>
+                                <div
+                                    id="mrtg-type-interest-btn"
+                                    class="radio-button"
+                                    onclick="selectMrtgType('interest')"
+                                >
+                                    <input
+                                        type="radio"
+                                        id="mrtg-type-interest"
+                                        value="interest"
+                                    />
+                                    <label for="mrtg-type-interest"
+                                        >Interest Only</label
+                                    >
+                                </div>
+                            </div>
+                            <p id="mrtg-type-error"></p>
+                        </fieldset>
+                    </div>
+                    <button class="btn-calculate">
+                        <img
+                            class="icon-calculator"
+                            aria-label="Icon of a calculator"
+                        />Calculate Repayments
+                    </button>
+                </form>
+                <section class="sec-results">
+                    <div class="rounded-background justify-center">
+                        <div
+                            id="init-res-container"
+                            class="pre-calc-results-container"
+                        >
+                            <img
+                                class="img-calculator"
+                                aria-label="Illustration of a hand drawn calculator"
+                            />
+                            <h2>Results shown here</h2>
+                            <p>
+                                Complete the form and click “calculate
+                                repayments” to see what your monthly repayments
+                                would be.
+                            </p>
+                        </div>
+                        <div
+                            id="final-res-container"
+                            class="results-container hidden-container"
+                        >
+                            <h2>Your results</h2>
+                            <p class="results-container-desc">
+                                Your results are shown below based on the
+                                information you provided. To adjust the results,
+                                edit the form and click “calculate repayments”
+                                again.
+                            </p>
+                            <div class="payments-container">
+                                <p class="monthly-repayments">
+                                    Your monthly repayments
+                                </p>
+                                <p id="res-monthly-payments"></p>
+                                <hr />
+                                <p class="total-repayments">
+                                    Total you'll repay over the term
+                                </p>
+                                <p id="res-total"></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        <script src="script.js"></script>
+    </body>
+</html>
